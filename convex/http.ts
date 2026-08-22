@@ -66,4 +66,19 @@ http.route({
   }),
 });
 
+http.route({
+  path: "/messages",
+  method: "OPTIONS",
+  handler: httpAction(async () => {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Headers": "x-admin-key",
+      },
+    });
+  }),
+});
+
 export default http;

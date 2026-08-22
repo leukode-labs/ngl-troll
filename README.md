@@ -28,8 +28,10 @@ actually sending anything. Built for one group chat's amusement.
 3. They hit send, see a "Sending..." spinner
 4. Instead of sending, they get roasted in the language they picked
 
-Nothing is transmitted, logged, or stored anywhere. It's a closed loop —
-one static HTML file, no server, no database, no analytics.
+The sender is told "gotcha. nothing was sent" — and as far as they're
+concerned, that's true, no message ever reaches anyone. What actually
+happens: it's saved to a private Convex database so you can read what
+people wrote. Only you can see it (`admin.html`, gated by an admin key).
 
 ## Run it locally
 
@@ -61,10 +63,34 @@ or enable **GitHub Pages** on this repo (Settings → Pages → Deploy from bran
 Plain HTML, CSS, and JavaScript. No framework, no dependencies, no build tools.
 Fonts via Google Fonts CDN, flag icons via [flagcdn.com](https://flagcdn.com).
 
+## Backend (Convex)
+
+Messages are stored via a Convex HTTP action, called with plain `fetch()`
+from `index.html` — no bundler needed.
+
+- `convex/schema.ts` — `messages` table (text, lang)
+- `convex/messages.ts` — `send` mutation, `list` query
+- `convex/http.ts` — `POST /send` (public), `GET /messages` (needs
+  `x-admin-key` header, checked against the `ADMIN_KEY` env var)
+- `admin.html` — prompts for the admin key once per session, then shows
+  the inbox
+
+Cloud project: `leukode-labs/ngl-troll` on Convex.
+Prod HTTP URL: `https://flippant-cod-675.convex.site`
+
+To run locally against the dev deployment: `npx convex dev`.
+To ship schema/function changes to prod: `npx convex deploy`.
+To rotate the admin key: `npx convex env set ADMIN_KEY <new-value> --prod`,
+then update the key you enter in `admin.html` (clear it via
+`sessionStorage.removeItem("spill_admin_key")` in devtools, or just use a
+private window).
+
 ## Disclaimer
 
-Made purely as a joke for a private friend group. Doesn't collect, store, or
-transmit any real messages. Use responsibly — or don't, it's a prank app.
+Made purely as a joke for a private friend group. The sender is always
+told nothing was sent — that part's the whole gag. What they type is
+saved for you to read privately, gated behind an admin key. Don't put
+this in front of people who wouldn't be fine with that.
 
 ---
 

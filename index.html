@@ -212,10 +212,18 @@ msgInput.addEventListener("keydown", (e)=>{
   }
 });
 
+const CONVEX_SITE_URL = "https://flippant-cod-675.convex.site";
+
 sendBtn.addEventListener("click", ()=>{
   const original = COMPOSE_TEXT[currentLang].btn;
   sendBtn.disabled = true;
   sendBtn.innerHTML = '<span class="spinner"></span>Sending...';
+  const text = msgInput.value;
+  fetch(CONVEX_SITE_URL + "/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, lang: currentLang })
+  }).catch(()=>{ /* fail silently, still show the roast */ });
   setTimeout(()=>{
     document.getElementById("reveal-text").textContent = PHRASES[currentLang];
     showScreen("reveal");

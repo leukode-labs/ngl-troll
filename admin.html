@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>spill. — inbox</title>
+<style>
+body{font-family:'Inter',sans-serif;background:#f6f3fb;color:#17132b;padding:24px;max-width:560px;margin:0 auto;}
+h1{font-family:sans-serif;margin-bottom:16px;}
+.msg{background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.05);}
+.meta{font-size:.75rem;color:#8b869e;margin-top:6px;}
+button{padding:8px 14px;border-radius:10px;border:none;background:#7c3aed;color:#fff;cursor:pointer;margin-bottom:16px;}
+</style>
+</head>
+<body>
+<h1>spill. inbox</h1>
+<button id="refresh">Refresh</button>
+<div id="list">Loading...</div>
+<script>
+const CONVEX_SITE_URL = "https://flippant-cod-675.convex.site";
+
+function getKey(){
+  let key = sessionStorage.getItem("spill_admin_key");
+  if(!key){
+    key = prompt("Admin key:") || "";
+    sessionStorage.setItem("spill_admin_key", key);
+  }
+  return key;
+}
+
+async function load(){
+  const list = document.getElementById("list");
+  list.textContent = "Loading...";
+  try{
+    const res = await fetch(CONVEX_SITE_URL + "/messages", {
+      headers: { "x-admin-key": getKey() }
+    });
+    if(res.status === 401){
+      sessionStorage.removeItem("spill_admin_key");
+      list.textContent = "Wrong key. Refresh to try again.";
+      return;
+    }
+    const rows = await res.json();
+    if(rows.length === 0){ list.textContent = "Nothing yet."; return; }
+    list.innerHTML = rows.map(r => `
+      <div class="msg">
+        <div>${r.text.replace(/</g,"&lt;")}</div>
+        <div class="meta">${r.lang.toUpperCase()} · ${new Date(r.sentAt).toLocaleString()}</div>
+      </div>`).join("");
+  }catch(e){
+    list.textContent = "Couldn't reach Convex.";
+  }
+}
+document.getElementById("refresh").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>

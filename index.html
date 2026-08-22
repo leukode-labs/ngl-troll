@@ -155,7 +155,7 @@ textarea::placeholder{color:var(--muted);}
   <div class="screen" id="screen-reveal">
     <div class="reveal-emoji">😂</div>
     <div class="reveal-text" id="reveal-text"></div>
-    <p class="reveal-caption">gotcha. nothing was sent.</p>
+    <p class="reveal-caption">gotcha. nothing was 'sent'... but yeah, I saw that</p>
     <button class="again-btn" id="again-btn">Send another</button>
   </div>
 </div>
@@ -212,7 +212,7 @@ msgInput.addEventListener("keydown", (e)=>{
   }
 });
 
-const CONVEX_SITE_URL = "https://flippant-cod-675.convex.site";
+const CONVEX_SITE_URL = "https://flippant-cod-675.convex.site"; // prod — requires `npx convex deploy` to have been run
 
 sendBtn.addEventListener("click", ()=>{
   const original = COMPOSE_TEXT[currentLang].btn;

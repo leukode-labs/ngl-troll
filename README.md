@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="spill. — anonymous message app" width="600">
+<img src="assets/og-image.png" alt="spill. — anonymous message app" width="600">
 
 # spill.
 
